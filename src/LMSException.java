@@ -16,27 +16,27 @@ public class LMSException extends Exception {
         }
     }
     //No Course with such ID. Check list of courses
-    public static class SelectedNoCourseId extends LMSException {
-        public SelectedNoCourseId() {
+    public static class SelectedNoCourseIdException extends LMSException {
+        public SelectedNoCourseIdException() {
             super("No course has the ID "); //append with entered ID
         }
     }
     //Enrolling for a course the user is already a part of. Check list of courses
     public static class AlreadyInCourseException extends LMSException {
         public AlreadyInCourseException() {
-            super("You are already in course "); //append with name and/or ID of course
+            super("You are already in course "); //append with name and/or ID of the course
         }
     }
     //Already submitted assignment. Check submission
     public static class AssignmentAlreadySubmittedException extends LMSException {
         public AssignmentAlreadySubmittedException() {
-            super("You already submitted this assignment."); //append with name and/or ID of course
+            super("You already submitted this assignment.");
         }
     }
     //No selected assignment. Check list of assignments
     public static class NoSelectedAssignmentException extends LMSException {
         public NoSelectedAssignmentException() {
-            super("Select an assignment first."); //append with name and/or ID of course
+            super("Select an assignment first.");
         }
     }
 }
