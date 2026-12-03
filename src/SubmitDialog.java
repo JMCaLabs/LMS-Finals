@@ -97,11 +97,7 @@ public class SubmitDialog extends JDialog {
 
     private void onOK() {
         String answer = answerArea.getText().trim();
-        /*if (answer.isEmpty() && chosenFile == null) {
-            showError("Type an answer, attach a file, or both.");
-            answerArea.requestFocusInWindow();
-            return;
-        }*/
+        
         // When resubmitting without choosing a new file, the earlier file is kept
         boolean keepOldFile = chosenFile == null && previous != null && previous.hasFile();
         String fileName = keepOldFile ? previous.getFileName() : null;
