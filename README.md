@@ -123,7 +123,3 @@ classDiagram
     Course "1" *-- "0..*" Assignment : assignments
     Student "1" *-- "0..*" Submission : submissions
     Submission "0..*" --> "1" Assignment : assignment
-Flyweight: The implementation of Assignment class, specifically it relating to Submission. It does not contain a list of submission and the submission is saved inside the student class, with the submission class containing a reference to the assignment it is being submitted to, this removes the need to create a copy of the assignment as a submission for every single student, rather we just need to create a submission that refers to that specific assignment.
-
-CAPSTONE DETAILS:
-This capstone is a Learning Management System created using GUI Java Swing.
