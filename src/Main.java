@@ -10,16 +10,44 @@ public class Main {
     static private final String USERS_FILE = "data/users.dat";
     static private final String COURSE_FILE = "data/course.dat";
     private static final List<User> users = loadListData(USERS_FILE);
-    private static final List<Course> course = loadListData(COURSE_FILE);
+    private static final List<Course> courses = loadListData(COURSE_FILE);
 
     public static List<User> getUsers() {
         return users;
     }
     public static List<Course> getCourse(){
-        return course;
+        return courses;
     }
     public static void saveUsers() {
         saveListData(users, USERS_FILE);
+    }
+    public static void saveCourse(){ saveListData(courses, COURSE_FILE);}
+
+    static private final String UPLOADS_FOLDER = "data/uploads";
+    public static final long MAX_UPLOAD_BYTES = 10L * 1024 * 1024; // 10 MB
+
+    // Copies a submitted file into data/uploads and returns the copy's path.
+    // The name starts with the student ID and the time, so two uploads never overwrite each other,
+    // e.g. "data/uploads/22-1234-567_1764324000000_essay.pdf".
+    public static String storeUpload(File source, String studentID) throws LMSException {
+        if (!source.isFile()) {
+            throw new LMSException.FileNoLongerExistsException();
+        }
+        if (source.length() > MAX_UPLOAD_BYTES) {
+            throw new LMSException.FileTooLargeException();
+        }
+        File folder = new File(UPLOADS_FOLDER);
+        if (!folder.exists()) {
+            folder.mkdirs();
+        }
+        File copy = new File(folder, studentID + "_" + System.currentTimeMillis() + "_" + source.getName());
+        try {
+            Files.copy(source.toPath(), copy.toPath());
+        } catch (IOException e) {
+            e.printStackTrace();
+            throw new LMSException("The file couldn't be saved: " + e.getMessage());
+        }
+        return copy.getPath();
     }
 
     @SuppressWarnings("unchecked")
@@ -66,11 +94,18 @@ public class Main {
         }
     }
 
+    public static void showError(String icon, String message) {
+        JOptionPane.showMessageDialog(null, message, "Error", JOptionPane.ERROR_MESSAGE);
+    }
     public static void main(String[] args) {
-        FlatDarkLaf.setup();
+        // FlatLaf's optional native library makes Java 24+ print "restricted method" warnings.
+        // The look and feel works the same without it.
+        System.setProperty("flatlaf.useNativeLibrary", "false");
+        LMSTheme.setup();
 
         Runtime.getRuntime().addShutdownHook(new Thread(() -> {
             saveListData(users, USERS_FILE);
+            saveListData(courses, COURSE_FILE);
             System.out.println("All data saved safely on exit.");
         }));
 

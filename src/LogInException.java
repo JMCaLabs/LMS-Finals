@@ -1,5 +1,5 @@
 //Exceptions that are thrown from the Log In UI
-public abstract class LogInException extends Exception{
+public abstract class LogInException extends LMSException{
 
     public LogInException(String s) {super(s);}
 
@@ -17,10 +17,9 @@ public abstract class LogInException extends Exception{
         }
     }
 
-    // Use 'isalpha' && '-' inside a conditional statement. If conditions are not met, throw this exception.
     public static class InvalidNameFormatException extends LogInException {
         public InvalidNameFormatException() {
-            super("Name must not contain special characters or numbers (other than '-').");
+            super("Name format is invalid");
         }
     }
 
@@ -29,6 +28,7 @@ public abstract class LogInException extends Exception{
         public UserAlreadyExistsException() {
             super("User already exists.");
         }
+
     }
 
     // If the profile does not exist within the list when using "CreateNew", throw this exception.

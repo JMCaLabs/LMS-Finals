@@ -19,12 +19,22 @@ public class createNewUser extends JFrame{
     private JRadioButton teacherRadioButton;
     private JPanel createUserPanel;
     private JButton loginButton;
+    private JLabel passwordLabel;
+    private JLabel confirmLabel;
     private char defaultEchoChar; // set in the constructor, once the form's fields exist
 
+
+    private static boolean isValidName(String name) {
+        for (char c : name.toCharArray()) {
+            if (!Character.isLetter(c) && c != ' ' && c != '.' && c != '-') {
+                return false;
+            }
+        }
+        return !name.isEmpty();
+    }
     // ID must look like 12-3456-789
     private static final String ID_PATTERN = "\\d{2}-\\d{4}-\\d{3}";
-    // Letters, spaces, hyphens and periods (for middle initials), e.g. "Ryan Rey A. Gotingco"
-    private static final String NAME_PATTERN = "[\\p{L} .-]+";
+    
 
     private void creatingNewUser(){
         List<User> users = Main.getUsers();
@@ -34,8 +44,6 @@ public class createNewUser extends JFrame{
         String confirmPassword= new String(checkPassPasswordField.getPassword());
         User addedUser = null;
 
-//        enteredID.putClientProperty("JTextField.placeholderText", "##-####-##");
-//        enteredName.putClientProperty("JTextField.placeholderText", "Enter Name");
         try{
             if(enteredID.isEmpty() || enteredName.isEmpty() || enteredPassword.isEmpty()){
                 throw new LogInException.EmptyFieldsException();
@@ -43,7 +51,7 @@ public class createNewUser extends JFrame{
             if(!enteredID.matches(ID_PATTERN)){
                 throw new LogInException.InvalidIdFormatException();
             }
-            if(!enteredName.matches(NAME_PATTERN)){
+            if(!isValidName(enteredName)){
                 throw new LogInException.InvalidNameFormatException();
             }
             if(!enteredPassword.equals(confirmPassword)){
@@ -65,20 +73,14 @@ public class createNewUser extends JFrame{
                 throw new LogInException.UserTypeNotSelectedException();
             }
             Main.saveUsers();
-            JOptionPane.showMessageDialog(
-                    null,
-                    "You have successfully created a new " + addedUser.getClass().getSimpleName() + " User"
-            );
+            JOptionPane.showMessageDialog(null,
+                "You have successfully created a new "
+                        + addedUser.getClass().getSimpleName()
+                        + " User");
             new Login();
             dispose();
         }catch(LogInException e){
-            String message = e.getMessage();
-            JOptionPane.showMessageDialog(
-                    null,
-                    message,
-                    "Create Account Error",
-                    JOptionPane.ERROR_MESSAGE
-            );
+            System.out.println(e.getMessage());
         }
     }
 
@@ -90,6 +92,8 @@ public class createNewUser extends JFrame{
         }
     }
 
+
+
     public createNewUser(){
         List<User> users = Main.getUsers();
         defaultEchoChar = passPasswordField.getEchoChar();
@@ -98,7 +102,25 @@ public class createNewUser extends JFrame{
         pack();
         setLocationRelativeTo(null);
         idTextField.putClientProperty("JTextField.placeholderText", "##-####-###");
+        nameTextField.putClientProperty("JTextField.placeholderText", "First Name MI. FamilyName");
+
+        //change background color
+        createUserPanel.setBackground(LMSTheme.MAROON);
+
+        //change text color
+        nameLabel.setForeground(LMSTheme.WHITE);
+        idLabel.setForeground(LMSTheme.WHITE);
+        passwordLabel.setForeground(LMSTheme.WHITE);
+        confirmLabel.setForeground(LMSTheme.WHITE);
+        studentRadioButton.setForeground(LMSTheme.WHITE);
+        teacherRadioButton.setForeground(LMSTheme.WHITE);
+
+        idTextField.putClientProperty("JTextField.placeholderText", "##-####-###");
         nameTextField.putClientProperty("JTextField.placeholderText", "(First Name, Middle Initial, Family Name)");
+
+        //change button style
+        LMSTheme.styleGoldButton(createNewUserButton);
+        LMSTheme.styleGoldButton(loginButton);
 
         createNewUserButton.addActionListener(e -> creatingNewUser());
         passShowButton.addActionListener(e -> showPassword(passPasswordField));

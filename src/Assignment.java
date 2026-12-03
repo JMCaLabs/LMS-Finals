@@ -23,6 +23,12 @@ public class Assignment implements Serializable {
     public String getTitle() {
         return title;
     }
+    public void setTitle(String title) throws LMSException {
+        if (title == null || title.isBlank()) {
+            throw new LMSException("Please enter a title.");
+        }
+        this.title = title.trim();
+    }
     public String getInstructions() {
         return instructions;
     }
