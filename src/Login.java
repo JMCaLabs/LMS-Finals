@@ -9,6 +9,9 @@ public class Login extends JFrame{
     private JButton loginButton;
     private JButton createNewAccountButton;
     private JButton showButton;
+    private JLabel IDLabel;
+    private JLabel PasswordLabel;
+    private JPanel innerPanel;
     private char defaultEchoChar; // set in the constructor, once the form's fields exist
     User currentUser = null;
 
@@ -60,6 +63,15 @@ public class Login extends JFrame{
         setSize(400, 250);
         setLocationRelativeTo(null);
         setDefaultCloseOperation(EXIT_ON_CLOSE);
+
+        loginPanel.setBackground(LMSTheme.GOLD);
+        innerPanel.setBackground(LMSTheme.MAROON);
+
+        //change text style
+        IDLabel.setForeground(LMSTheme.WHITE);
+        PasswordLabel.setForeground(LMSTheme.WHITE);
+        createNewAccountButton.setForeground(LMSTheme.GOLD);
+
         IDTextField.putClientProperty( "FlatLaf.style", "arc: 100" );
         //IDTextField.putClientProperty("JTextField.leadingIcon", new FlatSVGIcon("icons/user.svg"));
         IDTextField.putClientProperty("FlatLaf.style", "arc: 100; margin: 6,10,6,10");
@@ -69,8 +81,11 @@ public class Login extends JFrame{
         passwordPasswordField.putClientProperty("FlatLaf.style", "arc: 100; margin: 6,10,6,10");
 
 
+        //change color style
+        LMSTheme.styleGoldButton(loginButton);
         loginButton.putClientProperty("FlatLaf.style",
-                "arc: 100; font: bold; background: #4F46E5; foreground: #ffffff; margin: 8,16,8,16");
+                "arc: 100; margin: 8,16,8,16");
+
         createNewAccountButton.putClientProperty("JButton.buttonType", "borderless");
         IDTextField.putClientProperty("JTextField.placeholderText", "##-####-###");
 

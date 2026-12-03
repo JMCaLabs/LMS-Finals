@@ -19,6 +19,8 @@ public class createNewUser extends JFrame{
     private JRadioButton teacherRadioButton;
     private JPanel createUserPanel;
     private JButton loginButton;
+    private JLabel passwordLabel;
+    private JLabel confirmLabel;
     private char defaultEchoChar; // set in the constructor, once the form's fields exist
 
 
@@ -32,7 +34,7 @@ public class createNewUser extends JFrame{
     }
     // ID must look like 12-3456-789
     private static final String ID_PATTERN = "\\d{2}-\\d{4}-\\d{3}";
-    
+
 
     private void creatingNewUser(){
         List<User> users = Main.getUsers();
@@ -72,9 +74,9 @@ public class createNewUser extends JFrame{
             }
             Main.saveUsers();
             JOptionPane.showMessageDialog(null,
-                "You have successfully created a new "
-                        + addedUser.getClass().getSimpleName()
-                        + " User");
+                    "You have successfully created a new "
+                            + addedUser.getClass().getSimpleName()
+                            + " User");
             new Login();
             dispose();
         }catch(LogInException e){
@@ -101,6 +103,24 @@ public class createNewUser extends JFrame{
         setLocationRelativeTo(null);
         idTextField.putClientProperty("JTextField.placeholderText", "##-####-###");
         nameTextField.putClientProperty("JTextField.placeholderText", "First Name MI. FamilyName");
+
+        //change background color
+        createUserPanel.setBackground(LMSTheme.MAROON);
+
+        //change text color
+        nameLabel.setForeground(LMSTheme.WHITE);
+        idLabel.setForeground(LMSTheme.WHITE);
+        passwordLabel.setForeground(LMSTheme.WHITE);
+        confirmLabel.setForeground(LMSTheme.WHITE);
+        studentRadioButton.setForeground(LMSTheme.WHITE);
+        teacherRadioButton.setForeground(LMSTheme.WHITE);
+
+        idTextField.putClientProperty("JTextField.placeholderText", "##-####-###");
+        nameTextField.putClientProperty("JTextField.placeholderText", "(First Name, Middle Initial, Family Name)");
+
+        //change button style
+        LMSTheme.styleGoldButton(createNewUserButton);
+        LMSTheme.styleGoldButton(loginButton);
 
         createNewUserButton.addActionListener(e -> creatingNewUser());
         passShowButton.addActionListener(e -> showPassword(passPasswordField));

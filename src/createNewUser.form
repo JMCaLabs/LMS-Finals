@@ -56,7 +56,7 @@
           <text value="Enter Your ID:"/>
         </properties>
       </component>
-      <component id="79c1d" class="javax.swing.JLabel">
+      <component id="79c1d" class="javax.swing.JLabel" binding="passwordLabel">
         <constraints>
           <grid row="4" column="0" row-span="1" col-span="2" vsize-policy="0" hsize-policy="0" anchor="8" fill="0" indent="0" use-parent-layout="false"/>
         </constraints>
@@ -64,7 +64,7 @@
           <text value="Enter Your Password:"/>
         </properties>
       </component>
-      <component id="d6758" class="javax.swing.JLabel">
+      <component id="d6758" class="javax.swing.JLabel" binding="confirmLabel">
         <constraints>
           <grid row="6" column="0" row-span="1" col-span="2" vsize-policy="0" hsize-policy="0" anchor="8" fill="0" indent="0" use-parent-layout="false"/>
         </constraints>

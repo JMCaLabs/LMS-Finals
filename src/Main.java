@@ -86,7 +86,7 @@ public class Main {
         // FlatLaf's optional native library makes Java 24+ print "restricted method" warnings.
         // The look and feel works the same without it.
         System.setProperty("flatlaf.useNativeLibrary", "false");
-        FlatDarkLaf.setup();
+        LMSTheme.setup();
 
         Runtime.getRuntime().addShutdownHook(new Thread(() -> {
             saveListData(users, USERS_FILE);
