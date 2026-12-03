@@ -61,7 +61,7 @@ public class LMSException extends Exception {
     }
     // Invalid value for the score
     public static class ScoreOutOfBoundsException extends LMSException {
-        public ScoreOutOfBoundsException(double value) { super("Score must be between 0 and " + value + " .");
+        public ScoreOutOfBoundsException(double value) { super("Score must be between 0 and " + value + ".");
         }
     }
     // File size is larger than 10MB

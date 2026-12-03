@@ -30,10 +30,6 @@ public class Submission implements Serializable {
         if (student == null || assignment == null) {
             throw new LMSException.SubNoStudentAssignmentException();
         }
-        boolean noAnswer = answer == null || answer.isBlank();
-        if (noAnswer && filePath == null) {
-            throw new LMSException.SubNoAnswerException();
-        }
         this.student = student;
         this.assignment = assignment;
         this.answer = answer == null ? "" : answer.trim();

@@ -60,21 +60,6 @@ public class Main {
             return (List<T>) ois.readObject();
         } catch (IOException | ClassNotFoundException e) {
             e.printStackTrace();
-            // The file couldn't be read (e.g. a saved class was changed). Keep a copy
-            // before starting empty, because the next save would overwrite it.
-            File backup = new File(filename + ".bak");
-            try {
-                Files.copy(file.toPath(), backup.toPath(), StandardCopyOption.REPLACE_EXISTING);
-            } catch (IOException copyError) {
-                copyError.printStackTrace();
-            }
-            JOptionPane.showMessageDialog(
-                    null,
-                    "Saved data in " + filename + " could not be loaded, so the app is starting empty.\n"
-                            + "A copy of the old file was kept as " + backup.getPath() + ".",
-                    "Load Error",
-                    JOptionPane.WARNING_MESSAGE
-            );
             return new ArrayList<>();
         }
     }
@@ -101,7 +86,7 @@ public class Main {
         // FlatLaf's optional native library makes Java 24+ print "restricted method" warnings.
         // The look and feel works the same without it.
         System.setProperty("flatlaf.useNativeLibrary", "false");
-        LMSTheme.setup();
+        FlatDarkLaf.setup();
 
         Runtime.getRuntime().addShutdownHook(new Thread(() -> {
             saveListData(users, USERS_FILE);

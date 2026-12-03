@@ -1,11 +1,10 @@
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
-import java.awt.*;
+import java.awt.Desktop;
 import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
-import java.awt.Font;
 
 // One dashboard for every account type. The form has every button;
 // the constructor hides the ones the logged-in user isn't allowed to use.
@@ -35,19 +34,6 @@ public class User_Dashboard extends JFrame{
     private JButton assignTeacherButton;
     private JButton openMyFileButton;
     private JList<String> teacherList;
-    private JPanel dashboardlabelPanel;
-    private JLabel dashboardLabel;
-    private JPanel courseoptionsPanel;
-    private JLabel courseLabel;
-    private JPanel assignmentPanel;
-    private JScrollPane assignmentinnerPanel;
-    private JScrollPane assignmentscrollPanel;
-    private JScrollPane gradescrollPanel;
-    private JPanel peoplePanel;
-    private JPanel gradesPanel;
-    private JPanel usersPanel;
-    private JScrollPane userScrollPanel;
-    private JScrollPane userDetailsScrollPanel;
 
     private final User currentUser;
     // The users in the Users table, in the same order as the rows (admin only)
@@ -60,57 +46,6 @@ public class User_Dashboard extends JFrame{
         setSize(1000, 650);
         setLocationRelativeTo(null);
         setDefaultCloseOperation(EXIT_ON_CLOSE);
-
-        //styles
-        pnlRoot.setBackground(LMSTheme.MAROON);
-        dashboardlabelPanel.setBackground(LMSTheme.MAROON);
-        dashboardLabel.setFont(new Font("Arial", Font.BOLD, 14));
-        dashboardLabel.setForeground(LMSTheme.GOLD);
-        welcomeLabel.setFont(new Font("Arial", Font.BOLD, 14));
-        welcomeLabel.setForeground(LMSTheme.GOLD);
-        LMSTheme.styleGoldButton(logoutButton);
-        courseoptionsPanel.setBackground(LMSTheme.MAROON);
-        courseLabel.setForeground(LMSTheme.GOLD);
-        courseLabel.setFont(new Font("Arial", Font.BOLD, 13));
-        tabbedPane1.setBackground(LMSTheme.MAROON);
-        assignmentPanel.setBackground(LMSTheme.MAROON);
-        assignmentinnerPanel.setBackground(LMSTheme.MAROON);
-        assignmentscrollPanel.setBackground(LMSTheme.GOLD);
-        LMSTheme.styleGoldButton(courseButton);
-        LMSTheme.styleGoldButton(removeCourseButton);
-        LMSTheme.styleGoldButton(assignTeacherButton);
-        LMSTheme.styleGoldButton(addAssignmentButton);
-        LMSTheme.styleGoldButton(submitButton);
-        LMSTheme.styleGoldButton(gradeButton);
-        LMSTheme.styleGoldButton(editAssignmentButton);
-        LMSTheme.styleGoldButton(removeAssignmentButton);
-        LMSTheme.styleGoldButton(openMyFileButton);
-        assignmentList.setBackground(LMSTheme.CREAM);
-        LMSTheme.styleMarronButton(removeUserButton);
-        gradesPanel.setBackground(LMSTheme.GOLD);
-        peoplePanel.setBackground(LMSTheme.GOLD);
-        usersPanel.setBackground(LMSTheme.GOLD);
-
-        LMSTheme.styleTable(gradesTable);
-        LMSTheme.styleTable(usersTable);
-        LMSTheme.styleList(peopleList);
-        LMSTheme.styleList(teacherList);
-        LMSTheme.styleList(assignmentList);
-        LMSTheme.styleTextArea(detailsArea);
-        LMSTheme.styleTextArea(userDetailsArea);
-
-        LMSTheme.styleScrollPane(gradesTable);
-        LMSTheme.styleScrollPane(usersTable);
-        LMSTheme.styleScrollPane(peopleList);
-        LMSTheme.styleScrollPane(teacherList);
-        LMSTheme.styleScrollPane(assignmentList);
-        LMSTheme.styleScrollPane(detailsArea);
-        LMSTheme.styleScrollPane(userDetailsArea);
-
-        userScrollPanel.setBackground(LMSTheme.GOLD);
-        userDetailsScrollPanel.setBackground(LMSTheme.GOLD);
-
-
 
         welcomeLabel.setText("Welcome, " + user.getClass().getSimpleName() + " " + user.getName() + " (" + user.getID() + ")");
 
@@ -129,8 +64,6 @@ public class User_Dashboard extends JFrame{
         }else{
             tabbedPane1.remove(3); // the Users tab (4th tab) is only for admins
         }
-        styleTabs();
-
         addAssignmentButton.setVisible(isTeacher);
         editAssignmentButton.setVisible(isTeacher);
         removeAssignmentButton.setVisible(isTeacher);
@@ -190,27 +123,6 @@ public class User_Dashboard extends JFrame{
             refreshUsers();
         }
         setVisible(true); // last, once the window is fully set up
-    }
-
-    private void styleTabs() {
-        tabbedPane1.setFont(new Font("Arial", Font.BOLD, 14)); // font applies to all tabs
-
-        for (int i = 0; i < tabbedPane1.getTabCount(); i++) {
-            tabbedPane1.setBackgroundAt(i, LMSTheme.DARK_MAROON);
-            tabbedPane1.setForegroundAt(i, LMSTheme.GOLD);
-        }
-
-        tabbedPane1.addChangeListener(e -> {
-            for (int i = 0; i < tabbedPane1.getTabCount(); i++) {
-                if (i == tabbedPane1.getSelectedIndex()) {
-                    tabbedPane1.setBackgroundAt(i, LMSTheme.GOLD);
-                    tabbedPane1.setForegroundAt(i, LMSTheme.MAROON);
-                } else {
-                    tabbedPane1.setBackgroundAt(i, LMSTheme.DARK_MAROON);
-                    tabbedPane1.setForegroundAt(i, LMSTheme.GOLD);
-                }
-            }
-        });
     }
 
     // Every course that exists, found through the users who belong to it

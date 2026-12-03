@@ -97,7 +97,6 @@ public class SubmitDialog extends JDialog {
 
     private void onOK() {
         String answer = answerArea.getText().trim();
-        //EmptySubmissionAreaException
         /*if (answer.isEmpty() && chosenFile == null) {
             showError("Type an answer, attach a file, or both.");
             answerArea.requestFocusInWindow();
@@ -109,9 +108,6 @@ public class SubmitDialog extends JDialog {
         String filePath = keepOldFile ? previous.getFilePath() : null;
         String newCopy = null; // the file copied into data/uploads for this submission, if any
         try {
-            if (answer.isEmpty() && chosenFile == null && !keepOldFile) {
-                throw new LMSException.EmptySubmissionAreaException();
-            }
             if (chosenFile != null) {
                 newCopy = Main.storeUpload(chosenFile, student.getID());
                 filePath = newCopy;
