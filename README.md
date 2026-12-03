@@ -123,3 +123,4 @@ classDiagram
     Course "1" *-- "0..*" Assignment : assignments
     Student "1" *-- "0..*" Submission : submissions
     Submission "0..*" --> "1" Assignment : assignment
+    Teacher "0..*" *-- "1" Course : assignedCourses / Teacher
