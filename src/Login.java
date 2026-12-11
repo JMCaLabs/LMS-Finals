@@ -26,7 +26,7 @@ public class Login extends JFrame{
             }
             for(User user : users){
                 if(enteredID.equals(user.getID())){
-                    if(enteredPassword.equals(user.getPassword())){
+                    if(user.checkPassword(enteredPassword)){
                         currentUser = user;
                     }else{
                         throw new LogInException.CredentialsMismatchException();

@@ -20,8 +20,8 @@ public abstract class User implements Serializable {
     public String getName() {
         return name;
     }
-    public String getPassword(){
-        return password;
+    public boolean checkPassword(String input){
+        return password.equals(input.trim());
     }
     public List<Course> getAssignedCourses(){
         return assignedCourses;
