@@ -28,6 +28,9 @@ Factory: When a user is created, depending on the radio button being selected at
 Implemented the structural design patterns:
 Facade: The implementation of getUsers(), getCourse(), and saveListData() allows other classes to access these without handling the saving and loading of the files itself.
 
+12/11/2026 CHANGES:
+Changed the implementation of the login password checking, the data file will not be compatible with the changes in the class, there will be a need to create new users.
+
 # LMS Class Diagram
 
 The diagrams below are based on the Java files in `src/`.
